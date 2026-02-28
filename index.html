@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mishaa7url</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body::-webkit-scrollbar { width: 0; background: transparent; }
+    #background-video { background: black; position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; object-fit: cover; z-index: -1; top: 50%; left: 50%; transform: translate(-50%, -50% ); filter: brightness(0.5); }
+    body, html { height: 100%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: white; display: flex; justify-content: center; align-items: center; -webkit-user-select: none;   -moz-user-select: none; -ms-user-select: none; user-select: none; }
+    img { -webkit-user-drag: none; user-drag: none; pointer-events: auto; }
+    .container { text-align: center; background: rgba(255, 255, 255, 0.05); padding: 40px 60px; border-radius: 15px; box-shadow: 0 0 25px rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(10px); position: relative; border: 1px solid rgba(255, 255, 255, 0.15); }
+    .avatar { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; border: 2px solid white; backdrop-filter: blur(5px); }
+    h1 { font-size: 3rem; margin-bottom: 15px; font-weight: 700; letter-spacing: 2px; color: rgba(255, 255, 255, 0.85); text-shadow: 0 0 4px rgba(0, 0, 0, 0.2); transition: transform 0.3s ease; }
+    h1:hover { transform: scale(1.1); }
+    p { font-size: 1.2rem; margin-bottom: 20px; color: rgba(255, 255, 255, 0.8); text-shadow: 0 0 3px rgba(0, 0, 0, 0.2); }
+    .social-icons { display: flex; flex-wrap: wrap; justify-content: center; text-align: center; gap: 25px; margin-top: 20px; }
+    .social-icons a img { width: 50px; height: 50px; object-fit: contain; transition: transform 0.3s ease; }
+    .social-icons a img:hover { transform: scale(0.8); }
+    .sound-toggle { position: absolute; top: 15px; right: 15px; background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid white; border-radius: 10px; padding: 5px 5px; cursor: pointer; font-size: 0.9rem; transition: background 0.3s; }
+    .sound-toggle:hover { background: rgba(255, 255, 255, 0.2); }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop playsinline preload="auto" id="background-video">
+  </video>
+
+  <div class="container">
+    <button class="sound-toggle" onclick="toggleSound()">🔈</button>
+
+    <img class="avatar" src="https://i.ibb.co/39qh06CT/image.png" alt="Avatar">
+    <h1>Mishaa7</h1>
+    <p>Привіт! Це мій профільний сайт</p>
+    <p>соцмережі:</p>
+
+    <div class="social-icons">
+      <a href="https://discord.com/users/mishanya_20"><img src="https://i.ibb.co/YB4pd28m/Discord.png" alt="Discord"></a>
+      <a href="CKOPO"><img src="https://i.ibb.co/jP5GGWrF/Github.png" alt="Github"></a>
+      <a href="https://www.youtube.com/@Vexoriel"><img src="https://i.ibb.co/0yD87Qzn/Youtube.png" alt="Youtube"></a>
+      <a href="https://t.me/misha_1665"><img src="https://i.ibb.co/9H7QKsRC/Telegram.png" alt="Telegram"></a>
+      <a href="https://www.tiktok.com/@.__mis.ha.nya_77"><img src="https://i.ibb.co/qYVPxR8N/Tiktok.png" alt="Tiktok"></a>
+    </div>
+  </div>
+
+  <script>
+    const videos = [
+      "https://www.dropbox.com/scl/fi/ssuffatjwimffn6zcuwh2/ssstik.io_1753977229400.mp4?rlkey=l3hli4inwgc6za89dgt80t679&st=1omb5xe9&dl=1",
+      "https://www.dropbox.com/scl/fi/be2hyictbyfdiofm7bfvi/ssstik.io_1753977282153.mp4?rlkey=7y742okqfy48ozns20k1xka7f&st=es7zozb7&dl=1",
+      "https://www.dropbox.com/scl/fi/khfar7zcsasvn7wyl8ms9/ssstik.io_-jorgenpx3_1753978301534.mp4?rlkey=sg0gte2v7q7mo25zyarm2mk0h&st=vfdg1h6u&dl=1",
+      "https://www.dropbox.com/scl/fi/tsju360z7ydwfn9dyeynz/ssstik.io_-shin_vfx_1753978423690.mp4?rlkey=cp3rcngky5qgab15clcxj12un&st=i16qvci1&dl=1",
+      "https://www.dropbox.com/scl/fi/47dx42sx7mf9gq2bq20d8/KISS-ME-ANIMATION-MEME.mp4?rlkey=knyyjwozqzt68xehd0fgyx11x&st=zvyqe1nc&dl=1",
+    ];
+
+    const videoElement = document.getElementById('background-video');
+    const randomIndex = Math.floor(Math.random() * videos.length);
+    const selectedVideo = videos[randomIndex];
+    videoElement.innerHTML = `<source src="${selectedVideo}" type="video/mp4">`;
+    videoElement.load();
+
+    const button = document.querySelector('.sound-toggle');
+
+    window.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+
+    window.addEventListener('keydown', function(e) {
+      if(e.key === "F12") {
+        e.preventDefault();
+      }
+      if(e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "i") {
+        e.preventDefault();
+      }
+      if(e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "c") {
+        e.preventDefault();
+      }
+      if(e.ctrlKey && e.key.toLowerCase() === "u") {
+        e.preventDefault();
+      }
+    });
+
+    function toggleSound() {
+      videoElement.muted = !videoElement.muted;
+      button.textContent = videoElement.muted ? '🔈' : '🔊';
+    }
+  </script>
+</body>
+</html>
